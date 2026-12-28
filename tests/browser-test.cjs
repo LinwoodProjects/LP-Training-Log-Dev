@@ -1,0 +1,44 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const {spawn}=require('node:child_process');
+const {once}=require('node:events');
+(async()=>{
+ const server=spawn('python3',['-m','http.server','0','--bind','127.0.0.1'],{cwd:require('node:path').join(__dirname,'..'),env:{...process.env,PYTHONUNBUFFERED:'1'}});let browser;
+ try{
+ const [chunk]=await once(server.stdout,'data');const port=String(chunk).match(/port (\d+)/)[1];
+ browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
+ const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,deviceScaleFactor:2,hasTouch:true});const page=await context.newPage();
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:'+port);
+ await page.locator('#splash').waitFor({state:'hidden'});
+ const button=(name)=>page.getByRole('button',{name,exact:true});
+ await button('Remove').click();await button('Confirm').click();
+ await page.getByRole('button',{name:/Upper Body A Push/}).click();await button('Edit routine').click();await button('+ Create superset').click();
+ await page.getByRole('checkbox',{name:'Barbell bench press'}).check();await page.getByRole('checkbox',{name:'Dumbbell shoulder press'}).check();await button('Link exercises').click();
+ assert.equal(await page.locator('.group-label').count(),2);
+ assert.match(await page.locator('.group-label').first().innerText(),/Superset · 1 of 2/i);
+ await button('Save routine').click();await button('Start workout').click();
+ assert.equal(await page.locator('#rest-timer').count(),0);
+ const headers=await page.locator('.set-table').first().locator('.th').allTextContents();assert.deepEqual(headers,['Set','Previous','Reps','kg','Done']);
+ assert.equal(await page.locator('.set-table input').first().getAttribute('data-field'),'reps');
+ await page.getByRole('spinbutton',{name:'Barbell bench press set 1 reps'}).fill('10');
+ await page.getByRole('spinbutton',{name:'Barbell bench press set 1 weight in kg'}).fill('60');
+ await page.getByRole('button',{name:'Complete Barbell bench press set 1'}).click();assert.equal(await page.locator('#rest-timer').count(),0);
+ await page.getByRole('button',{name:'Complete Dumbbell shoulder press set 1'}).click();await page.locator('#rest-timer').waitFor();
+ await page.locator('#workout-notes').scrollIntoViewIfNeeded();
+ const t=await page.locator('#rest-timer').boundingBox(),n=await page.locator('.tabs').boundingBox();assert(t.y+t.height<=n.y);assert(t.y>400);
+ await page.evaluate(()=>{state.active.restUntil=Date.now()-100;persist();updateTimer()});
+ await page.getByText('Rest Complete',{exact:true}).waitFor();assert(await page.locator('.rest-complete').isVisible());
+ await page.reload();await page.locator('#splash').waitFor({state:'hidden'});await page.getByText('Rest Complete',{exact:true}).waitFor();
+ await button('Dismiss').click();assert.equal(await page.locator('#rest-timer').count(),0);
+ await button('Train').click();await button('Finish workout').click();await button('Save workout').click();
+ await page.getByRole('button',{name:'Settings'}).click();await button('Exercise library').click();await page.getByRole('button',{name:'Delete Barbell bench press',exact:true}).click();await button('Confirm').click();
+ assert.equal(await page.getByRole('button',{name:'Delete Barbell bench press',exact:true}).count(),0);
+ await button('Back').click();await button('Close').click();await button('History').click();await page.locator('summary').first().click();
+ assert.match(await page.locator('.history-detail').innerText(),/60 kg × 10/);
+ await button('Progress').click();await page.locator('#exercise-select').selectOption('bench');assert.match(await page.locator('#app').innerText(),/60 kg/);
+ assert.equal(await page.evaluate(()=>validBackup(state)),true);
+ assert.deepEqual(errors,[]);
+ console.log('PASS: real mobile-size Chromium; routine grouping, rep-first fields, dock/rest alert, reload persistence, exercise deletion, history/progress retention, backup validation.');
+ }finally{await browser?.close();server.kill();}
+})().catch(e=>{console.error(e);process.exit(1)});

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 172 172" role="img" aria-label="Linwood Projects LP">
+<path d="M12 39V12H39 M121 12H148V39 M148 121V148H121 M39 148H12V121" fill="none" stroke="#7CFF4F" stroke-width="4"/>
+<path d="M28 27H40V77H69V89H28Z" fill="#F2F1ED"/>
+<path d="M76 77H88V89H76Z" fill="#7CFF4F"/>
+<path d="M95 77H113C143 77 143 115 113 115H107V139H95Z M107 89V103H113C127 103 127 89 113 89Z" fill="#F2F1ED" fill-rule="evenodd"/>
+<rect x="94" y="89" width="13.5" height="14" fill="#101010"/>
+</svg>
