@@ -1,5 +1,5 @@
 # Linwood Projects / linwood.training
-LP.TRN.001 · VER/0.3.0-dev.3 · DEVELOPMENT
+LP.TRN.001 · VER/0.3.0-dev.5 · DEVELOPMENT
 
 ## Approved corporate identity through Stage 06.2
 | Decision | Implementation |
@@ -42,3 +42,7 @@ LP.TRN.001 · VER/0.3.0-dev.3 · DEVELOPMENT
 - v0.3.0-dev.2: Compact single-row habit log, numbered month ledger under History, NVG Green for completed dates and Gunmetal dashed for unscheduled dates; no copying of commercial interface, no new brand colours.
 
 - v0.3.0-dev.3: LP four-corner motif on daily completion controls; NVG Green active and Gunmetal/grey inactive. Centred weekday marks with solid muted borders; number-free monthly habit overview. Operational branding remains unchanged.
+
+- v0.3.0-dev.4: Recording navigation grouped (Train, Habits), followed by reflection (History, Progress); Home habit status integrated into the weekly summary. No new visual tokens.
+
+- v0.3.0-dev.5: Mobile habit editor lifted 24px to improve clearance above the native iOS AutoFill strip. No change to brand or other dialog positions.

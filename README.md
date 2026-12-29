@@ -1,7 +1,7 @@
 > **HABITS DEVELOPMENT BUILD — NOT FOR LIVE DEPLOYMENT**
 > Separate storage namespace and service worker cache from v0.2.3. Run locally or on a separate origin; never replace the live GitHub Pages deployment with this development build. Use synthetic data or a copy of a backup, not the only copy of real training records.
 
-# linwood.training — LP Training Log v0.3.0-dev.3
+# linwood.training — LP Training Log v0.3.0-dev.5
 A mobile-first, personal strength-training Progressive Web App. No build system, npm, paid services, analytics, account system, or external API is required.
 
 ## 1. Try it on your Mac first
@@ -122,3 +122,15 @@ Verification: mocked regression suite passes for existing training features and 
 - Daily completion control uses NVG Green LP corner brackets; unscheduled controls use grey and remain disabled.
 - Monthly History overview uses unnumbered cells with date/status labels; editable detail calendar retains date numbers.
 - No changes to storage schema, scheduling, logging or training functionality. Isolated development namespace retained.
+
+## 14. iPhone verification refinements — v0.3.0-dev.4
+
+- Weekday tracking cells nudged right while preserving check control width and narrow-screen layout.
+- Navigation: Home, Train, Habits, History, Progress.
+- Habits summary integrated under Sessions and Sets logged in the Home This week card; tap the row to open Habit Log.
+- Existing development storage identifiers remain unchanged so upgrading the development app preserves data. Operational app untouched.
+
+## 15. iPhone habit editor clearance — v0.3.0-dev.5
+
+- On narrow screens, New/Edit Habit dialog is lifted 24px (half the minimum Save habit button height), with scrollable height capped for small screens. Other dialogs retain their position.
+- This is a CSS positioning adjustment, not a guarantee against all native iOS keyboard or AutoFill overlays. Verify on the iPhone. Development storage remains unchanged.

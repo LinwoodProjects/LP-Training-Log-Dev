@@ -92,7 +92,6 @@ dialog .superset-choice{display:flex;align-items:center;gap:8px;min-height:44px;
 .habit-score span{font-size:.55em;color:var(--muted);letter-spacing:0}
 .habit-summary-bar{height:8px;max-width:128px;flex:1;background:var(--line);overflow:hidden}
 .habit-summary-bar span{display:block;background:var(--accent);height:100%}
-.habit-home .row:first-child{margin-bottom:4px}
 .habit-list{border:1px solid var(--line);border-radius:var(--card-radius);background:var(--surface);overflow:hidden}
 .habit-row{padding:12px 14px;border-left:3px solid transparent}
 .habit-row:not(:last-child){border-bottom:1px solid var(--line)}
@@ -120,7 +119,6 @@ dialog .superset-choice{display:flex;align-items:center;gap:8px;min-height:44px;
 .habit-legend .habit-mark:nth-of-type(2){margin-left:8px}
 @media(max-width:360px){.habit-row{padding:10px 8px}.habit-week{gap:3px}.habit-mark{width:10px;height:10px}.habit-week-caption{display:none}.habit-stat-grid b{font-size:20px}}
 /* Dev.2: three-column habit log, one compact action, monthly history ledger. */
-.habit-home .row:first-child{margin-bottom:0}
 .habit-list-head{margin-top:12px}
 .habit-row{display:grid;grid-template-columns:minmax(0,1fr) max-content 48px;gap:12px;align-items:center;padding:12px 10px 12px 12px;min-height:74px}
 .habit-detail-button{width:100%;min-width:0;overflow:hidden}
@@ -176,3 +174,15 @@ dialog .habit-weekday-choice{margin:0;display:flex;flex-direction:column;align-i
 .habit-month-cell{font-size:0}
 @media(max-width:400px){.habit-row{gap:7px;padding-inline:8px}}
 @media(max-width:350px){.habit-row{gap:5px;padding-inline:8px}.habit-detail-button .sub{font-size:10px}.habit-reorder-row{grid-template-columns:minmax(0,1fr) auto}}
+
+/* Dev.4: modest rightward bias for the weekday grid and integrated Home summary. */
+.habit-row:not(.habit-reorder-row){grid-template-columns:minmax(0,1.12fr) max-content minmax(48px,.88fr)}
+@media(max-width:350px){.habit-row:not(.habit-reorder-row){grid-template-columns:minmax(0,1.12fr) max-content minmax(44px,.88fr)}}
+.habit-home-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;text-align:left;margin-top:12px;padding:8px 0 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.habit-home-summary strong{color:var(--text)}
+.habit-home-summary .arrow{color:var(--accent);font-size:20px;line-height:1;flex:none}
+
+/* Dev.5: lift the habit editor by half a 48px action button on mobile. */
+@media (max-width:640px){
+ dialog.habit-editor-dialog{max-height:min(90dvh,calc(100dvh - 64px));transform:translateY(-24px)}
+}
